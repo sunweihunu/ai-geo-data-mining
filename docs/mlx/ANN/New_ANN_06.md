@@ -1,6 +1,6 @@
 # New_ANN_06.mlx
 
-「人工神经网络（ANN）」目录 · 对应书稿 **第09章 人工神经网络** · 50.8 KB · 代码 38 行 · 图窗 2
+「人工神经网络（ANN）」目录 · 对应书稿 **第09章 人工神经网络** · 182.7 KB · 代码 38 行 · 图窗 5
 
 <p class="refcode-actions"><a class="md-button" href="https://matlab.mathworks.com/open/github/v1?repo=sunweihunu/ai-geo-data-mining&file=docs/mlx/src/ANN/New_ANN_06.mlx" target="_blank" rel="noopener">在 MATLAB Online 中打开 ↗</a> <button class="md-button mlxcopy" type="button">复制代码</button> <a class="md-button" href="../../src/ANN/New_ANN_06.mlx" download>下载 New_ANN_06.mlx</a></p>
 
@@ -58,25 +58,20 @@ view(net)
 现在网络已准备就绪，可以开始训练。样本自动分为训练集、验证集和测试集。训练集用于对网络进行训练。只要网络针对验证集持续改进，训练就会继续。测试集提供完全独立的网络准确度测量。 神经网络训练工具显示正在接受训练的网络和用于训练该网络的算法。它还显示训练过程中的训练状态以及停止训练的条件（以绿色突出显示）。 底部的按钮用于打开有用的绘图，这些图可以在训练期间和训练后打开。算法名称和绘图按钮旁边的链接可打开有关这些主题的文档。
 
 ```matlab
+% train 默认显示训练窗口，训练结果保存在 tr 中。
 [net,tr] = train(net,X,T);
 ```
 
 <img src="../New_ANN_06_media/figure_1.png" alt="图窗 2" loading="lazy" />
 
 ```matlab
-nntraintool
-```
-
-<pre class="mlx-out">Unrecognized function or variable 'nntraintool'.</pre>
-
-```matlab
-nntraintool('close')
-
 % 要查看在训练过程中网络性能的改善情况，请点击训练工具中的 Performance 按钮，或调用 PLOTPERFORM。
 % 性能以均方误差衡量，并以对数刻度显示。随着网络训练的加深，均方误差迅速降低。
 % 绘图会显示训练集、验证集和测试集的性能。最终网络是针对验证集性能最好的网络。
 plotperform(tr)
 ```
+
+<img src="../New_ANN_06_media/figure_2.png" alt="图窗 3" loading="lazy" />
 
 ## 测试神经网络
 
@@ -87,18 +82,30 @@ testX = X(:,tr.testInd);
 testT = T(:,tr.testInd);
 testY = net(testX);
 perf = mse(net,testT,testY)  % perf =   36.9404
+```
 
+<pre class="mlx-out">perf = 36.9404</pre>
+
+```matlab
 % 衡量神经网络数据拟合程度的另一个方法是回归图。下面绘制了所有样本的回归图。
 % 回归图显示了根据相关目标值绘制的实际网络输出。如果网络已学会很好地拟合数据，
 % 则此输出-目标关系的线性拟合线与图边界的交点应该在左下角和右上角附近。
 % 如果不是这样，则建议进一步进行训练，或训练具有更多隐藏神经元的网络。
 Y = net(X);
 plotregression(T,Y)
+```
 
+<img src="../New_ANN_06_media/figure_3.png" alt="图窗 4" loading="lazy" />
+
+```matlab
 % 衡量神经网络数据拟合程度的第三个方法是误差直方图。
 % 该图可显示误差大小的分布方式。通常，大多数误差接近于零，很少有误差大幅偏离。
 e = T - Y;
 ploterrhist(e)
+```
 
+<img src="../New_ANN_06_media/figure_4.png" alt="图窗 5" loading="lazy" />
+
+```matlab
 % 此示例说明了如何设计一个通过身体特征来估计体脂率的神经网络。
 ```

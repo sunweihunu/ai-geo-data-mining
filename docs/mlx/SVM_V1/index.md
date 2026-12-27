@@ -11,7 +11,7 @@
 | [SVM_C1.mlx](../SVM_V1/SVM_C1.md) | 训练 SVM 分类器 | 45 | 1 | 18.4 KB |
 | [SVM_C2.mlx](../SVM_V1/SVM_C2.md) | 训练和交叉验证 SVM 分类器 | 20 | — | 3.4 KB |
 | [SVM_C3.mlx](../SVM_V1/SVM_C3.md) | 使用自定义核训练 SVM 分类器 | 36 | 2 | 58.2 KB |
-| [SVM_C4.mlx](../SVM_V1/SVM_C4.md) | 使用自定义核训练 SVM 分类器 | 20 | 1 | 25.4 KB |
+| [SVM_C4.mlx](../SVM_V1/SVM_C4.md) | 使用自定义核训练 SVM 分类器 | 25 | 2 | 116.3 KB |
 | [SVM_C5.mlx](../SVM_V1/SVM_C5.md) | 优化 SVM 分类器 | 13 | 1 | 20.5 KB |
 | [SVM_C6.mlx](../SVM_V1/SVM_C6.md) | 基于SVM 分类器的分类测试观察样本的 | 18 | — | 4.4 KB |
 | [SVM_C7.mlx](../SVM_V1/SVM_C7.md) | 预测 SVM 分类器的标签和后验概率 | 58 | — | 5.4 KB |

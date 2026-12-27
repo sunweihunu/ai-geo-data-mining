@@ -16,5 +16,5 @@
 | [FA_03_COV.mlx](../DR/FA_03_COV.md) | 从协方差矩阵出发 | 29 | 3 | 46.0 KB |
 | [PCA_M01.mlx](../DR/PCA_M01.md) | 主成分分析（第一套方法） | 99 | 4 | 47.0 KB |
 | [PCA_M02.mlx](../DR/PCA_M02.md) | 主成分分析（第二套方法） | 50 | — | 35.6 KB |
-| [PCA_M03.mlx](../DR/PCA_M03.md) | 主成分分析（第三套方法） | 70 | 3 | 46.4 KB |
+| [PCA_M03.mlx](../DR/PCA_M03.md) | 主成分分析（第三套方法） | 70 | 4 | 109.6 KB |
 | [regions2004.mlx](../DR/regions2004.md) | regions2004.m | 34 | — | 4.0 KB |

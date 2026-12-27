@@ -1,6 +1,6 @@
 # New_ANN_33.mlx
 
-「人工神经网络（ANN）」目录 · 对应书稿 **第09章 人工神经网络** · 46.5 KB · 代码 73 行 · 图窗 2
+「人工神经网络（ANN）」目录 · 对应书稿 **第09章 人工神经网络** · 292.2 KB · 代码 71 行 · 图窗 7
 
 <p class="refcode-actions"><a class="md-button" href="https://matlab.mathworks.com/open/github/v1?repo=sunweihunu/ai-geo-data-mining&file=docs/mlx/src/ANN/New_ANN_33.mlx" target="_blank" rel="noopener">在 MATLAB Online 中打开 ↗</a> <button class="md-button mlxcopy" type="button">复制代码</button> <a class="md-button" href="../../src/ANN/New_ANN_33.mlx" download>下载 New_ANN_33.mlx</a></p>
 
@@ -66,19 +66,13 @@ view(net)
 % 神经网络训练工具显示正在接受训练的网络和用于训练该网络的算法。它还显示训练过程中的训练状态以及停止训练的条件（以绿色突出显示）。
 % 底部的按钮用于打开有用的绘图，这些图可以在训练期间和训练后打开。算法名称和绘图按钮旁边的链接可打开有关这些主题的文档。
 
+% train 默认显示训练窗口，训练结果保存在 tr 中。
 [net,tr] = train(net,x);
 ```
 
 <img src="../New_ANN_33_media/figure_1.png" alt="图窗 2" loading="lazy" />
 
 ```matlab
-nntraintool
-```
-
-<pre class="mlx-out">Unrecognized function or variable 'nntraintool'.</pre>
-
-```matlab
-nntraintool('close')
 % 这里使用自组织映射计算每个训练输入的类向量。这些分类涵盖了已知花朵所填充的特征空间，
 % 它们现在可用于对新花朵进行相应分类。网络输出将是一个 64×150 矩阵，
 % 其中每个第 i 列表示第 i 个输入向量（其第 j 个元素为 1）的第 j 个聚类。
@@ -92,15 +86,27 @@ cluster_index = vec2ind(y);
 % 每个神经元都已经过学习，可代表不同的花类，相邻的神经元通常代表相似的类。
 
 plotsomtop(net)
+```
+
+<img src="../New_ANN_33_media/figure_2.png" alt="图窗 3" loading="lazy" />
+
+```matlab
 % 使用 plotsomhits 计算每朵花的类，并显示每个类中的花朵数量。
 % 具有大量命中的神经元区域所表示的类代表相似的填充度高的特征空间区域。
 % 而命中较少的区域表示填充稀疏的特征空间区域。
 plotsomhits(net,x)
+```
 
+<img src="../New_ANN_33_media/figure_3.png" alt="图窗 4" loading="lazy" />
 
+```matlab
 % 使用 plotsomnc 显示神经元邻点连接。邻点通常用于对相似样本进行分类。
 plotsomnc(net)
+```
 
+<img src="../New_ANN_33_media/figure_4.png" alt="图窗 5" loading="lazy" />
+
+```matlab
 % plotsomnd 显示每个神经元的类与其邻点的距离（以欧几里德距离表示）。
 % 浅色连接表示输入空间的高度连接区域。
 % 而深色连接表示的类代表相距很远且相互之间很少或没有花朵的特征空间区域。
@@ -108,12 +114,21 @@ plotsomnc(net)
 % 将较大输入空间区域分开的深色连接的长边界表明，边界两侧的类代表特征非常不同的花朵。
 
 plotsomnd(net)
+```
+
+<img src="../New_ANN_33_media/figure_5.png" alt="图窗 6" loading="lazy" />
+
+```matlab
 % 使用 plotsomplanes 显示四个输入特征中每个特征的权重平面。
 % 它们是权重的可视化，这些权重将每个输入连接到以 8×8 六边形网格排列的 64 个神经元中的每一个。
 % 深色代表较大权重。如果两个输入具有相似的权重平面（它们的颜色梯度可能相同或相反），则表明它们高度相关。
 
 plotsomplanes(net)
+```
 
+<img src="../New_ANN_33_media/figure_6.png" alt="图窗 7" loading="lazy" />
+
+```matlab
 % 此示例说明了如何设计一个根据鸢尾花的四个特征对鸢尾花进行聚类的神经网络。
 % 请浏览其他示例和文档，以便更深入地了解神经网络及其应用。
 ```

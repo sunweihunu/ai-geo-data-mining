@@ -1,12 +1,16 @@
 # seq_LSTM_Reg_V2_seq.mlx
 
-「深度学习（DeepL）」目录 · 对应书稿 **第11章 深度学习** · 6.3 KB · 代码 176 行
+「深度学习（DeepL）」目录 · 对应书稿 **第11章 深度学习** · 6.6 KB · 代码 185 行
 
 <p class="refcode-actions"><a class="md-button" href="https://matlab.mathworks.com/open/github/v1?repo=sunweihunu/ai-geo-data-mining&file=docs/mlx/src/DeepL_V2/seq_LSTM_Reg_V2_seq.mlx" target="_blank" rel="noopener">在 MATLAB Online 中打开 ↗</a> <button class="md-button mlxcopy" type="button">复制代码</button> <a class="md-button" href="../../src/DeepL_V2/seq_LSTM_Reg_V2_seq.mlx" download>下载 seq_LSTM_Reg_V2_seq.mlx</a></p>
 
 !!! tip "MATLAB 实时脚本（.mlx）"
 
     本页是该实时脚本内代码与文字的网页摘录（脚本保存时未存运行输出，故无结果展示；在 MATLAB 中运行即可查看）。「复制代码」复制脚本全部代码，「下载」保存原始 .mlx 文件，「在 MATLAB Online 中打开」在本站仓库推送到 GitHub 后生效。
+
+!!! note "运行前准备"
+
+    请解压[深度学习脚本包](../downloads/MLX_DeepL_V2.zip)，保留两个 `processTurboFanData*.mlx` 函数。将 [CMAPSSData.zip](../../refcode/downloads/CMAPSSData.zip) 放到脚本所在目录，运行时会自动解压数据。
 
 **使用深度学习进行“序列到序列”回归**
 
@@ -28,9 +32,11 @@ https://ww2.mathworks.cn/help/deeplearning/ug/sequence-to-sequence-regression-us
 %
 % 该数据集包含 100 个训练观测值和 100 个测试观测值。
 
-% 下载数据
-% 从 https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/ [2]
-% 下载并解压缩涡轮风扇发动机退化仿真数据集。
+% 准备 C-MAPSS 数据（FD001）
+% 在教材网站“参考代码”第 11 章下载 CMAPSSData.zip，或从仓库的
+% refcode_archives/DeepL_V2.zip 中解出 CMAPSSData.zip，放在本脚本同一目录。
+% https://sunweihunu.github.io/ai-geo-data-mining/refcode/downloads/CMAPSSData.zip
+% 请保留同目录下的 processTurboFanDataTrain.mlx 和 processTurboFanDataTest.mlx。
 
 % 涡轮风扇发动机退化仿真数据集的每个时序表示一个发动机。每台发动机启动时的初始磨损程度和制造变差均未知。
 % 发动机在每个时序开始时运转正常，在到达序列中的某一时刻时出现故障。
@@ -48,13 +54,20 @@ dataFolder = fullfile(tempdir,"turbofan");
 if ~exist(dataFolder,'dir')
     mkdir(dataFolder);
 end
-% 从 https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/
-% 下载并提取涡轮风扇发动机退化仿真数据集。
 
-% 从文件 CMAPSSData.zip 中解压缩数据。
-
-filename = "CMAPSSData.zip";
-unzip(filename,dataFolder)
+% 优先读取脚本目录或当前目录中的压缩包。下载完整仓库时可直接使用站内副本。
+scriptDir = fileparts(mfilename('fullpath'));
+filename = fullfile(scriptDir,'CMAPSSData.zip');
+if ~isfile(filename)
+    filename = 'CMAPSSData.zip';
+end
+if ~isfile(filename)
+    filename = fullfile(scriptDir,'..','..','..','refcode','downloads','CMAPSSData.zip');
+end
+if ~isfile(filename)
+    error('请从教材网站“参考代码”第 11 章下载 CMAPSSData.zip，并放到脚本所在目录。');
+end
+unzip(filename,dataFolder);
 ```
 
 ## 准备训练数据

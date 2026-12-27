@@ -51,6 +51,14 @@ const titleOverrides = {
   'half.mlx': '涡扇发动机 RUL 预测 · 测试评估段',
 };
 
+// 单独下载脚本时容易遗漏的同目录文件和外部数据。
+const runNotes = {
+  'PCA_M03.mlx': '请将 `cities2003.mlx` 和本脚本放在同一目录。可[下载降维脚本包](../downloads/MLX_DR.zip)后解压运行。',
+  'SVM_C4.mlx': '请将 `SVM_Data1.mlx`、`mysigmoid2.mlx` 和本脚本放在同一目录。可[下载 SVM 脚本包](../downloads/MLX_SVM_V1.zip)后解压运行。',
+  'Img_GoogLeNet_V3_ReTrain.mlx': '请安装 Deep Learning Toolbox Model for GoogLeNet Network 支持包。用 MATLAB 打开 [MathWorks 迁移学习示例](https://www.mathworks.com/help/deeplearning/gs/get-started-with-transfer-learning.html)，将示例中的 `MerchData.zip` 复制到本脚本所在目录。',
+  'seq_LSTM_Reg_V2_seq.mlx': '请解压[深度学习脚本包](../downloads/MLX_DeepL_V2.zip)，保留两个 `processTurboFanData*.mlx` 函数。将 [CMAPSSData.zip](../../refcode/downloads/CMAPSSData.zip) 放到脚本所在目录，运行时会自动解压数据。',
+};
+
 /* ---------------- zip 读取（仅读单一条目）与打包 ---------------- */
 
 function readEntry(buf, want) {
@@ -413,7 +421,6 @@ for (const folder of FOLDERS) {
   let nFig = 0, nOut = 0, nPlain = 0;
   for (const f of files) {
     if (f.figCount) nFig++; else if (f.outCount) nOut++; else nPlain++;
-    totalFig += f.figCount;
     const base = f.base;
     // 图窗媒体文件（可选）
     if (f.figCount) {
@@ -436,6 +443,7 @@ for (const folder of FOLDERS) {
         '',
         '    本页是该实时脚本内代码与文字的网页摘录（脚本保存时未存运行输出，故无结果展示；在 MATLAB 中运行即可查看）。「复制代码」复制脚本全部代码，「下载」保存原始 .mlx 文件，「在 MATLAB Online 中打开」在本站仓库推送到 GitHub 后生效。', '');
     }
+    if (runNotes[f.name]) md.push('!!! note "运行前准备"', '', `    ${runNotes[f.name]}`, '');
     if (f.title) md.push(`**${f.title}**`, '');
     if (f.desc) md.push(f.desc, '');
     md.push('## 脚本内容', '');
@@ -497,7 +505,7 @@ for (const folder of FOLDERS) {
   fs.mkdirSync(path.join(OUT, folder.id), { recursive: true });
   fs.writeFileSync(path.join(OUT, folder.id, 'index.md'), idx.join('\n'), 'utf8');
   console.log(`  ${folder.id}（${folder.label}）: ${files.length} 个脚本 + ${datas.length} 个数据文件 -> index + 页面 + ${zipName}　[图窗 ${nFig} / 仅文本输出 ${nOut} / 无输出 ${nPlain}]`);
-  totalOut += nOut; totalPlain += nPlain;
+  totalFig += nFig; totalOut += nOut; totalPlain += nPlain;
 
   // 5) 导航块
   navLines.push(`      - ${folder.label}:`, `          - mlx/${folder.id}/index.md`);
@@ -519,7 +527,7 @@ for (const folder of FOLDERS) {
 ov.push('', '## 使用说明', '');
 ov.push('1. **运行环境**：实时脚本需 MATLAB R2016a 及以上版本；多数脚本依赖 Statistics and Machine Learning Toolbox，第09章 `ANN_01–27` 使用较旧的神经网络工具箱函数（`newff`、`trainlm` 等），较新版本中仍可用。第11章（DeepL_V2）需 **Deep Learning Toolbox**，`Cam_*` / `Img_*` 首次运行会提示安装预训练网络与摄像头支持包；`seq_LSTM_Reg_V2_seq` 需 C-MAPSS 数据集（可在「参考代码」板块第11章页面下载 CMAPSSData.zip）。');
 ov.push('2. **三种操作**：「在 MATLAB Online 中打开」在本站仓库推送 GitHub 后生效（需登录 MathWorks 账号）；「复制代码」把脚本全部代码复制到剪贴板；「下载」保存原始 .mlx 文件，在本地 MATLAB 中直接打开。');
-ov.push(`3. **网页内容**：页面由脚本源文件（文字与代码）加 MATLAB \`export\` 命令导出的运行结果自动生成——凡作者保存过输出的脚本，页面嵌入其命令行输出与图窗（本板块 ${totalFig} 个脚本带图窗、${totalOut} 个仅带文本输出；第11章深度学习脚本保存时未存输出，页面仅展示代码与文字）。早期脚本中的中文注释在网页展示时已做编码还原，原始文件未做任何改动。`);
+ov.push(`3. **网页内容**：页面展示脚本中的文字与代码，以及 MATLAB \`export\` 导出的已保存结果。本板块有 ${totalFig} 个脚本带图窗、${totalOut} 个仅带文本输出、${totalPlain} 个未保存输出。部分脚本需要同目录下的数据或函数，建议下载对应的章节包并解压后运行。`);
 ov.push('4. **与「参考代码」板块的关系**：本板块的实时脚本与[参考代码](../refcode/index.md)中的 .m 脚本同源（如 `ANN_01_Lin.mlx` 与 `ANN_01_Lin.m`），.mlx 版本保留原讲义排版，适合对照书稿阅读。');
 fs.writeFileSync(path.join(OUT, 'index.md'), ov.join('\n'), 'utf8');
 console.log('  index.md 生成完毕');

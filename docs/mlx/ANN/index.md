@@ -38,7 +38,7 @@
 | [New_ANN_03.mlx](../ANN/New_ANN_03.md) | 此例子用来展示plotfit的主要功能 | 23 | 2 | 78.4 KB |
 | [New_ANN_04.mlx](../ANN/New_ANN_04.md) | 训练示例 | 145 | 4 | 188.4 KB |
 | [New_ANN_05.mlx](../ANN/New_ANN_05.md) | Construct and Train a Function Fitting Network | 26 | 4 | 95.9 KB |
-| [New_ANN_06.mlx](../ANN/New_ANN_06.md) | 问题：估计体脂率 | 38 | 2 | 50.8 KB |
+| [New_ANN_06.mlx](../ANN/New_ANN_06.md) | 问题：估计体脂率 | 38 | 5 | 182.7 KB |
 | [New_ANN_07.mlx](../ANN/New_ANN_07.md) | 重新训练神经网络 | 34 | 1 | 32.7 KB |
 | [New_ANN_08.mlx](../ANN/New_ANN_08.md) | 多个神经网络 | 44 | 1 | 33.1 KB |
 | [New_ANN_09.mlx](../ANN/New_ANN_09.md) | 早停法 | 35 | — | 5.0 KB |
@@ -46,9 +46,9 @@
 | [New_ANN_11.mlx](../ANN/New_ANN_11.md) | 训练后分析 (regression) | 25 | 1 | 32.7 KB |
 | [New_ANN_12.mlx](../ANN/New_ANN_12.md) | 用误差权重训练神经网络 | 53 | 2 | 52.1 KB |
 | [New_ANN_21.mlx](../ANN/New_ANN_21.md) | 问题描述：肿瘤分类问题 | 72 | 4 | 119.0 KB |
-| [New_ANN_22.mlx](../ANN/New_ANN_22.md) | 此示例说明如何使用神经网络作为分类器来根据螃蟹的物理尺寸识别螃蟹的性别。 | 67 | 2 | 51.5 KB |
-| [New_ANN_31.mlx](../ANN/New_ANN_31.md) | Solve a Clustering Problem with a Self-Organizing Map | 31 | — | 3.4 KB |
+| [New_ANN_22.mlx](../ANN/New_ANN_22.md) | 此示例说明如何使用神经网络作为分类器来根据螃蟹的物理尺寸识别螃蟹的性别。 | 65 | 5 | 165.4 KB |
+| [New_ANN_31.mlx](../ANN/New_ANN_31.md) | Solve a Clustering Problem with a Self-Organizing Map | 30 | 2 | 53.4 KB |
 | [New_ANN_32.mlx](../ANN/New_ANN_32.md) | 脚本假设输入向量已加载到工作区中。要显示命令行操作， | 44 | 3 | 71.5 KB |
-| [New_ANN_33.mlx](../ANN/New_ANN_33.md) | 鸢尾花聚类 | 73 | 2 | 46.5 KB |
+| [New_ANN_33.mlx](../ANN/New_ANN_33.md) | 鸢尾花聚类 | 71 | 7 | 292.2 KB |
 | [UNDP2.mlx](../ANN/UNDP2.md) | UNDP2.m | 19 | — | 3.1 KB |
 | [UNDP3.mlx](../ANN/UNDP3.md) | UNDP3.m | 63 | — | 3.5 KB |

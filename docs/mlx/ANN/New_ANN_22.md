@@ -1,6 +1,6 @@
 # New_ANN_22.mlx
 
-「人工神经网络（ANN）」目录 · 对应书稿 **第09章 人工神经网络** · 51.5 KB · 代码 67 行 · 图窗 2
+「人工神经网络（ANN）」目录 · 对应书稿 **第09章 人工神经网络** · 165.4 KB · 代码 65 行 · 图窗 5
 
 <p class="refcode-actions"><a class="md-button" href="https://matlab.mathworks.com/open/github/v1?repo=sunweihunu/ai-geo-data-mining&file=docs/mlx/src/ANN/New_ANN_22.mlx" target="_blank" rel="noopener">在 MATLAB Online 中打开 ↗</a> <button class="md-button mlxcopy" type="button">复制代码</button> <a class="md-button" href="../../src/ANN/New_ANN_22.mlx" download>下载 New_ANN_22.mlx</a></p>
 
@@ -72,25 +72,21 @@ view(net)
 现在网络已准备就绪，可以开始训练。样本自动分为训练集、验证集和测试集。 训练集用于对网络进行训练。只要网络针对验证集持续改进，训练就会继续。 测试集提供完全独立的网络准确度测量。
 
 ```matlab
+% train 默认显示训练窗口，训练结果保存在 tr 中。
 [net,tr] = train(net,x,t);
 ```
 
 <img src="../New_ANN_22_media/figure_1.png" alt="图窗 2" loading="lazy" />
 
 ```matlab
-nntraintool
-```
-
-<pre class="mlx-out">Unrecognized function or variable 'nntraintool'.</pre>
-
-```matlab
-nntraintool('close')
 % 要查看在训练过程中网络性能的改善情况，请点击训练工具中的 Performance 按钮，或调用 PLOTPERFORM。
 % 性能以均方误差衡量，并以对数刻度显示。随着网络训练的加深，均方误差迅速降低。
 % 绘图会显示训练集、验证集和测试集的性能。
 
 plotperform(tr)
 ```
+
+<img src="../New_ANN_22_media/figure_2.png" alt="图窗 3" loading="lazy" />
 
 ## 测试分类器
 
@@ -104,6 +100,12 @@ testT = t(:,tr.testInd);
 
 testY = net(testX);
 testIndices = vec2ind(testY)
+```
+
+<pre class="mlx-out">testIndices = 1x30
+     2     2     1     1     2     2     1     2     2     2     1     2     2     2     2     2     1     1     2     2     2     1     2     2     1     2     1     1     1     1</pre>
+
+```matlab
 %
 % 衡量神经网络数据拟合程度的一个方法是混淆矩阵图。下面绘制了所有样本的混淆矩阵图。
 % 该混淆矩阵显示了正确和错误分类的百分比。
@@ -114,14 +116,33 @@ testIndices = vec2ind(testY)
 plotconfusion(testT,testY)
 ```
 
+<img src="../New_ANN_22_media/figure_3.png" alt="图窗 4" loading="lazy" />
+
 ## 以下是正确和错误分类的总体百分比。
 
 ```matlab
 [c,cm] = confusion(testT,testY)
+```
 
+<pre class="mlx-out">c = 0
+cm = 2x2
+    12     0
+     0    18</pre>
+
+```matlab
 fprintf('Percentage Correct Classification   : %f%%\n', 100*(1-c));
+```
+
+<pre class="mlx-out">Percentage Correct Classification   : 100.000000%</pre>
+
+```matlab
 fprintf('Percentage Incorrect Classification : %f%%\n', 100*c);
-% c =    0.0333
+```
+
+<pre class="mlx-out">Percentage Incorrect Classification : 0.000000%</pre>
+
+```matlab
+% 以下为旧版的一次运行示例，实际结果以本次输出为准。c = 0.0333
 % cm =    12     1
 %      0    17
 
@@ -135,3 +156,5 @@ fprintf('Percentage Incorrect Classification : %f%%\n', 100*c);
 
 plotroc(testT,testY)
 ```
+
+<img src="../New_ANN_22_media/figure_4.png" alt="图窗 5" loading="lazy" />

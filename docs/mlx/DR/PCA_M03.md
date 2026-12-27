@@ -1,12 +1,16 @@
 # PCA_M03.mlx
 
-「降维（DR）」目录 · 对应书稿 **第05章 降维** · 46.4 KB · 代码 70 行 · 图窗 3
+「降维（DR）」目录 · 对应书稿 **第05章 降维** · 109.6 KB · 代码 70 行 · 图窗 4
 
 <p class="refcode-actions"><a class="md-button" href="https://matlab.mathworks.com/open/github/v1?repo=sunweihunu/ai-geo-data-mining&file=docs/mlx/src/DR/PCA_M03.mlx" target="_blank" rel="noopener">在 MATLAB Online 中打开 ↗</a> <button class="md-button mlxcopy" type="button">复制代码</button> <a class="md-button" href="../../src/DR/PCA_M03.mlx" download>下载 PCA_M03.mlx</a></p>
 
 !!! tip "MATLAB 实时脚本（.mlx）"
 
     本页展示脚本内的文字说明与代码，并嵌入由 MATLAB `export` 命令从 .mlx 导出的运行结果——命令行输出与图窗均取自作者在实时脚本中保存的内容。「复制代码」仅复制脚本代码，「下载」保存原始 .mlx 文件，「在 MATLAB Online 中打开」在本站仓库推送到 GitHub 后生效。
+
+!!! note "运行前准备"
+
+    请将 `cities2003.mlx` 和本脚本放在同一目录。可[下载降维脚本包](../downloads/MLX_DR.zip)后解压运行。
 
 **主成分分析（第三套方法）**
 
@@ -71,7 +75,7 @@ Re=R-Rp;                                   %计算相关矩阵的残差矩阵
 %残差分析
 [Resi,Reco]=pcares(data,4);                %计算残差矩阵和重构矩阵
 % Sumsq=sumsqr(Res);                         %计算残差平方和
-Sumsq=sumsqr(Resi);
+Sumsq=sum(Resi(:).^2);
 
 %从协方差矩阵出发
 % load C:\MATLAB7\work\cities2003              %调出保存的数据
@@ -85,23 +89,19 @@ R=Y'*Y/(n-1);                                %计算原始数据的协方差
 R=cov(X);                                    %计算相关系数矩阵
 [E, eigv, expl]=pcacov(R);                   %从协方差矩阵出发
 
-%绘制综合得分与T统计量的关系图
+% 绘制各城市综合得分与 Hotelling T² 统计量的关系图
+% 按 PCA_M01 的方法，将取反后的各主成分得分相加，每行对应一个城市。
+TScore = sum(-score,2);
 figure;
-
-TScore=[-3.5172	-2.3298	-2.2177	-2.2147	-1.9264	-1.6067	-1.5683	-1.4484	-1.4196	-1.4027	-1.1842	-0.9379	-0.6806	-0.4274	-0.4216	-0.2609	-0.1601	0.0423	0.1993	0.3765	0.5967	1.1034	1.1589	1.8626	1.9415	1.9735	1.9992	2.464	2.69	2.7117	4.6045];
-T=[6.5426	6.7736	13.9607	5.0502	2.7991	2.5131	5.1351	3.2219	1.2612	1.4518	1.04	9.5635	2.2586	0.893	1.6468	0.3455	0.3404	1.0211	0.3453	0.4826	1.7876	0.6665	0.9099	3.7042	4.9977	4.0072	5.2497	7.7893	5.1263	15.7572];
-plot(TScore,T, 'ro');
-```
-
-<pre class="mlx-out">Error using plot
-Specify the coordinates as vectors or matrices of the same size, or as a vector and a matrix that share the same length in at least one dimension.</pre>
-
-```matlab
+plot(TScore,T,'ro');
 xlabel('TScore');
-ylabel('T');
+ylabel('Hotelling T^2');
 hold on
-b=polyfit(TScore, T,2);
-f=b(1)*TScore.^2+b(2)*TScore+b(3);
-plot(TScore,f,'b-');
+% 保留城市原顺序，仅对拟合曲线的横坐标排序，避免折返。
+b = polyfit(TScore,T,2);
+xFit = sort(TScore);
+plot(xFit,polyval(b,xFit),'b-');
 hold off
 ```
+
+<img src="../PCA_M03_media/figure_3.png" alt="图窗 4" loading="lazy" />

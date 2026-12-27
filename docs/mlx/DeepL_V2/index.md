@@ -17,11 +17,11 @@
 | [img_CNN_Reg_V1.mlx](../DeepL_V2/img_CNN_Reg_V1.md) | 针对回归训练卷积神经网络 | 142 | — | 6.3 KB |
 | [Img_GoogLeNet_V1.mlx](../DeepL_V2/Img_GoogLeNet_V1.md) | 使用预训练网络对图像进行分类 | 19 | — | 3.6 KB |
 | [Img_GoogLeNet_V2.mlx](../DeepL_V2/Img_GoogLeNet_V2.md) | 使用 GoogLeNet 对图像进行分类 | 72 | — | 4.7 KB |
-| [Img_GoogLeNet_V3_ReTrain.mlx](../DeepL_V2/Img_GoogLeNet_V3_ReTrain.md) | 训练深度学习网络以对新图像进行分类 | 145 | — | 6.9 KB |
+| [Img_GoogLeNet_V3_ReTrain.mlx](../DeepL_V2/Img_GoogLeNet_V3_ReTrain.md) | 训练深度学习网络以对新图像进行分类 | 136 | — | 6.6 KB |
 | [img_ResidualNet_class.mlx](../DeepL_V2/img_ResidualNet_class.md) | 训练残差网络进行图像分类 | 242 | — | 7.8 KB |
 | [processTurboFanDataTest.mlx](../DeepL_V2/processTurboFanDataTest.md) | — | 18 | — | 3.1 KB |
 | [processTurboFanDataTrain.mlx](../DeepL_V2/processTurboFanDataTrain.md) | — | 18 | — | 3.2 KB |
 | [seq_LSTM_Class_V1.mlx](../DeepL_V2/seq_LSTM_Class_V1.md) | 使用深度学习进行序列分类 | 121 | — | 5.2 KB |
 | [seq_LSTM_Class_V2_seq.mlx](../DeepL_V2/seq_LSTM_Class_V2_seq.md) | 使用深度学习进行“序列到序列”分类 | 85 | — | 4.6 KB |
 | [seq_LSTM_Reg_V1.mlx](../DeepL_V2/seq_LSTM_Reg_V1.md) | 使用深度学习进行时序预测 | 138 | — | 5.2 KB |
-| [seq_LSTM_Reg_V2_seq.mlx](../DeepL_V2/seq_LSTM_Reg_V2_seq.md) | 使用深度学习进行“序列到序列”回归 | 176 | — | 6.3 KB |
+| [seq_LSTM_Reg_V2_seq.mlx](../DeepL_V2/seq_LSTM_Reg_V2_seq.md) | 使用深度学习进行“序列到序列”回归 | 185 | — | 6.6 KB |
