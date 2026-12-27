@@ -6,6 +6,11 @@ SVM_Data1
 
 %% 使用调整后的 sigmoid 核训练另一个 SVM 分类器。
 Mdl2 = fitcsvm(X,Y,'KernelFunction','mysigmoid2','Standardize',true);
+% 与 SVM_C3 使用相同的网格步长，独立生成决策区域的预测点。
+d = 0.02;
+[x1Grid,x2Grid] = meshgrid(min(X(:,1)):d:max(X(:,1)), ...
+    min(X(:,2)):d:max(X(:,2)));
+xGrid = [x1Grid(:),x2Grid(:)];
 [~,scores2] = predict(Mdl2,xGrid);
 
 %% 绘制数据和决策区域，

@@ -11,9 +11,11 @@
 % 
 % 该数据集包含 100 个训练观测值和 100 个测试观测值。
 
-% 下载数据
-% 从 https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/ [2] 
-% 下载并解压缩涡轮风扇发动机退化仿真数据集。
+% 准备 C-MAPSS 数据（FD001）
+% 在教材网站“参考代码”第 11 章下载 CMAPSSData.zip，或从仓库的
+% refcode_archives/DeepL_V2.zip 中解出 CMAPSSData.zip，放在本脚本同一目录。
+% https://sunweihunu.github.io/ai-geo-data-mining/refcode/downloads/CMAPSSData.zip
+% 请保留同目录下的 processTurboFanDataTrain.m 和 processTurboFanDataTest.m。
 
 % 涡轮风扇发动机退化仿真数据集的每个时序表示一个发动机。每台发动机启动时的初始磨损程度和制造变差均未知。
 % 发动机在每个时序开始时运转正常，在到达序列中的某一时刻时出现故障。
@@ -31,13 +33,20 @@ dataFolder = fullfile(tempdir,"turbofan");
 if ~exist(dataFolder,'dir')
     mkdir(dataFolder);
 end
-% 从 https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/ 
-% 下载并提取涡轮风扇发动机退化仿真数据集。
 
-% 从文件 CMAPSSData.zip 中解压缩数据。
-
-filename = "CMAPSSData.zip";
-unzip(filename,dataFolder)
+% 优先读取脚本目录或当前目录中的压缩包。下载完整仓库时可直接使用站内副本。
+scriptDir = fileparts(mfilename('fullpath'));
+filename = fullfile(scriptDir,'CMAPSSData.zip');
+if ~isfile(filename)
+    filename = 'CMAPSSData.zip';
+end
+if ~isfile(filename)
+    filename = fullfile(scriptDir,'..','..','downloads','CMAPSSData.zip');
+end
+if ~isfile(filename)
+    error('请从教材网站“参考代码”第 11 章下载 CMAPSSData.zip，并放到脚本所在目录。');
+end
+unzip(filename,dataFolder);
 %% 准备训练数据
 % 使用此示例附带的函数 processTurboFanDataTrain 加载数据。
 % 函数 processTurboFanDataTrain 从 filenamePredictors 中提取数据并返回元胞数组 XTrain 和 YTrain，

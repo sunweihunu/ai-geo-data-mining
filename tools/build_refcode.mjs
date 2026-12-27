@@ -281,6 +281,7 @@ const CHAPTERS = [
     ],
     note: [
       '本章脚本需 **Deep Learning Toolbox**。`Cam_*` 需 **MATLAB Support Package for USB Webcams**；`Cam_*` / `Img_*` 首次运行会提示安装对应**预训练网络支持包**（AlexNet / GoogLeNet / VGG-19）——点击报错提示中带下划线的“附加功能”链接按流程安装即可，手动安装方法见 `Cam_Alexnet.m` 末尾注释与 `附加功能安装说明` 文件。',
+      '`Img_GoogLeNet_V3_ReTrain.m` 还需示例图片。在 MATLAB 中执行 `openExample(\'nnet/GetStartedWithTransferLearningExample\')`，将示例目录中的 `MerchData.zip` 复制到脚本所在目录。',
       '`img_*` 与 `seq_LSTM_Class_V1.m` / `seq_LSTM_Reg_V1.m` 使用 MATLAB 自带示例数据，无需额外下载。',
       '`seq_LSTM_Reg_V2_seq.m` 与 `half.m` 需要上方 **CMAPSSData.zip**：放到脚本同目录，脚本运行时自动解压到临时文件夹读取（内含 FD001–FD004 四个子集与数据集论文）。`half.m` 是该示例的**测试评估段**：先完整运行 `seq_LSTM_Reg_V2_seq.m`，再运行 `half.m`。',
     ].join('\n'),
@@ -397,7 +398,8 @@ for (const ch of CHAPTERS) {
       actions.push(`<button class="md-button refcopy" type="button">复制代码</button>`);
       actions.push(`<a class="md-button" href="${matlabUrl}" target="_blank" rel="noopener">在 MATLAB Online 中打开 ↗</a>`);
     }
-    actions.push(`<a class="md-button" href="${rel(f).split('/').map(encodeURIComponent).join('/')}" download>下载 ${f.name}</a>`);
+    // MkDocs 将 chXX.md 发布为 chXX/，原生 HTML 链接按此目录解析。
+    actions.push(`<a class="md-button" href="../${rel(f).split('/').map(encodeURIComponent).join('/')}" download>下载 ${f.name}</a>`);
     md.push(`<p class="refcode-actions">${actions.join(' ')}</p>`, '');
     if (f.desc) md.push(f.desc, '');
     const noCode = f.group.noCode === true || (typeof f.group.noCode === 'function' && f.group.noCode(f));

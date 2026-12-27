@@ -45,11 +45,8 @@ view(net)
 % 训练集用于对网络进行训练。只要网络针对验证集持续改进，训练就会继续。
 % 测试集提供完全独立的网络准确度测量。
 
+% train 默认显示训练窗口，训练结果保存在 tr 中。
 [net,tr] = train(net,x,t);
-nntraintool
-
-
-nntraintool('close')
 % 要查看在训练过程中网络性能的改善情况，请点击训练工具中的 Performance 按钮，或调用 PLOTPERFORM。
 % 性能以均方误差衡量，并以对数刻度显示。随着网络训练的加深，均方误差迅速降低。
 % 绘图会显示训练集、验证集和测试集的性能。
@@ -83,7 +80,7 @@ plotconfusion(testT,testY)
 
 fprintf('Percentage Correct Classification   : %f%%\n', 100*(1-c));
 fprintf('Percentage Incorrect Classification : %f%%\n', 100*c);
-% c =    0.0333
+% 以下为旧版的一次运行示例，实际结果以本次输出为准。c = 0.0333
 % cm =    12     1
 %      0    17
 

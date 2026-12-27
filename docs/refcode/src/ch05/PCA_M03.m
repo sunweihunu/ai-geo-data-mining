@@ -30,19 +30,18 @@ figure(2);                                 %创建第二个图形窗口
 plot(H(:,1),H(:,2),'rO');                  %打印二维载荷散点图
 xlabel('PC axis1')                         %横轴标签(主轴1)
 ylabel('PC axis2')                         %纵轴标签(主轴2)
-gname(varname);                            %标识各个变量散点所代表的变量标签
+text(H(:,1),H(:,2),varname,'FontSize',9,'Color','r');  %静态标注变量（原为交互式gname）
 figure(3);                                 %创建第三个图形窗口
 plot(Fe(:,1),Fe(:,2),'b+');                %打印二维主成分散点图
 xlabel('PC1 score')                        %横轴标签(第一主成分得分)
 ylabel('PC2 score')                        %纵轴标签(第二主成分得分)
-gname(casename);                           %标识各个样本散点所代表的城市标签
+text(Fe(:,1),Fe(:,2),casename,'FontSize',9);  %静态标注城市（原为交互式gname）
 R=cov(X);                                  %计算并输出协方差矩阵
 Rp=H*H';                                   %计算再生相关矩阵
 Re=R-Rp;                                   %计算相关矩阵的残差矩阵
 %残差分析
 [Resi,Reco]=pcares(data,4);                %计算残差矩阵和重构矩阵
-% Sumsq=sumsqr(Res);                         %计算残差平方和
-Sumsq=sumsqr(Resi);      
+Sumsq=sum(Resi(:).^2);                     %计算残差平方和
 
 %从协方差矩阵出发
 % load C:\MATLAB7\work\cities2003              %调出保存的数据
@@ -56,16 +55,16 @@ R=Y'*Y/(n-1);                                %计算原始数据的协方差
 R=cov(X);                                    %计算相关系数矩阵
 [E, eigv, expl]=pcacov(R);                   %从协方差矩阵出发
 
-%绘制综合得分与T统计量的关系图
+% 绘制各城市综合得分与 Hotelling T² 统计量的关系图
+% 按 PCA_M01 的方法，将取反后的各主成分得分相加，每行对应一个城市。
+TScore = sum(-score,2);
 figure;
-
-TScore=[-3.5172	-2.3298	-2.2177	-2.2147	-1.9264	-1.6067	-1.5683	-1.4484	-1.4196	-1.4027	-1.1842	-0.9379	-0.6806	-0.4274	-0.4216	-0.2609	-0.1601	0.0423	0.1993	0.3765	0.5967	1.1034	1.1589	1.8626	1.9415	1.9735	1.9992	2.464	2.69	2.7117	4.6045];
-T=[6.5426	6.7736	13.9607	5.0502	2.7991	2.5131	5.1351	3.2219	1.2612	1.4518	1.04	9.5635	2.2586	0.893	1.6468	0.3455	0.3404	1.0211	0.3453	0.4826	1.7876	0.6665	0.9099	3.7042	4.9977	3.3589	4.0072	5.2497	7.7893	5.1263	15.7572];
-plot(TScore,T, 'ro');
+plot(TScore,T,'ro');
 xlabel('TScore');
-ylabel('T');
+ylabel('Hotelling T^2');
 hold on
-b=polyfit(TScore, T,2);
-f=b(1)*TScore.^2+b(2)*TScore+b(3);
-plot(TScore,f,'b-');
+% 保留城市原顺序，仅对拟合曲线的横坐标排序，避免折返。
+b = polyfit(TScore,T,2);
+xFit = sort(TScore);
+plot(xFit,polyval(b,xFit),'b-');
 hold off
